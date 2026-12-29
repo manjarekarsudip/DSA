@@ -1,13 +1,22 @@
 class Solution {
     public int hIndex(int[] citations) {
-        // sorting the citations in ascending order
-        Arrays.sort(citations);
-
-        // finding h-index by linear search
         int n = citations.length;
-        for(int i = 0; i<n; i++){
-            if(citations[i]>=n-i){
-                return n-i;
+        int[] papers = new int[n + 1];
+
+        // counting papers for each citation number
+        for (int c : citations) {
+            if (c > n) {
+                papers[n]++;
+            } else {
+                papers[c]++;
+            }
+        }
+        // finding the h-index
+        int count = 0;
+        for (int i = n; i >= 0; i--) {
+            count = count + papers[i];
+            if (count >= i) {
+                return i;
             }
         }
         return 0;
